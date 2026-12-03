@@ -1,0 +1,1296 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#142e46">
+  <title>Team 8 | Bikol Translator</title>
+
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  >
+
+  <style>
+    :root {
+      --navy: #142e46;
+      --navy-light: #234860;
+      --teal: #238b8e;
+      --teal-dark: #176c70;
+      --teal-soft: #e0f2f0;
+      --background: #eaf1f6;
+      --surface: #f7fafc;
+      --panel: #edf3f7;
+      --output: #e3f0f2;
+      --border: #ccdce6;
+      --text: #20394c;
+      --muted: #667f90;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background:
+        linear-gradient(
+          160deg,
+          #e1edf4 0%,
+          #edf3f8 48%,
+          #e9f1f5 100%
+        );
+      color: var(--text);
+    }
+
+    button,
+    select,
+    textarea {
+      font-family: inherit;
+    }
+
+    button:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: 3px solid var(--teal);
+      outline-offset: 2px;
+    }
+
+    .navbar-main {
+      background: linear-gradient(
+        110deg,
+        #142e46,
+        #1e455d
+      );
+      padding: 17px 0;
+      color: white;
+      border-bottom: 3px solid var(--teal);
+    }
+
+    .navbar-content {
+      max-width: 1120px;
+      margin: auto;
+      padding: 0 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 45px;
+      height: 45px;
+      background: linear-gradient(
+        135deg,
+        #289a9e,
+        #21747e
+      );
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 800;
+      font-size: 16px;
+    }
+
+    .brand-title {
+      font-size: 17px;
+      font-weight: 750;
+      line-height: 1.3;
+    }
+
+    .brand-subtitle {
+      font-size: 12px;
+      color: #b9cfdd;
+      margin-top: 2px;
+    }
+
+    .navbar-label {
+      color: #d8eeee;
+      font-size: 12px;
+      font-weight: 650;
+      border: 1px solid #4b7185;
+      background: rgba(255,255,255,0.05);
+      border-radius: 20px;
+      padding: 8px 13px;
+      white-space: nowrap;
+    }
+
+    .main-container {
+      max-width: 1120px;
+      margin: auto;
+      padding: 33px 22px 42px;
+    }
+
+    .intro {
+      margin-bottom: 25px;
+      padding: 21px 25px;
+      border-radius: 15px;
+      background: linear-gradient(
+        110deg,
+        #f7fafc 0%,
+        #e5f1f3 100%
+      );
+      border: 1px solid #d5e3eb;
+      border-left: 4px solid var(--teal);
+    }
+
+    .intro-label {
+      display: inline-block;
+      color: var(--teal-dark);
+      font-weight: 750;
+      font-size: 11px;
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+      margin-bottom: 9px;
+    }
+
+    .intro h1 {
+      font-size: clamp(26px, 3.6vw, 34px);
+      color: var(--navy);
+      font-weight: 750;
+      letter-spacing: -0.7px;
+      margin-bottom: 10px;
+    }
+
+    .intro p {
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--muted);
+      max-width: 720px;
+      margin-bottom: 0;
+    }
+
+    .intro-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .intro-tag {
+      background: #e4eff4;
+      border: 1px solid #c9dde5;
+      color: #3d6577;
+      border-radius: 7px;
+      padding: 6px 10px;
+      font-size: 11px;
+      font-weight: 650;
+    }
+
+    .translator-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 17px;
+      overflow: hidden;
+      box-shadow:
+        0 13px 36px rgba(25,57,83,0.09),
+        0 2px 6px rgba(25,57,83,0.03);
+    }
+
+    .card-heading {
+      background: linear-gradient(
+        90deg,
+        #dce9f1,
+        #e3eff3
+      );
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .card-heading h2 {
+      font-size: 17px;
+      font-weight: 750;
+      color: var(--navy);
+      margin: 0;
+    }
+
+    .card-subtitle {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    .workspace-badge {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: #d8ecec;
+      border: 1px solid #bddbd9;
+      color: var(--teal-dark);
+      font-size: 11px;
+      font-weight: 750;
+      padding: 7px 11px;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+
+    .language-section {
+      padding: 23px 24px;
+      border-bottom: 1px solid var(--border);
+      background: #f0f5f8;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12px;
+      color: #486579;
+      font-weight: 750;
+      margin-bottom: 9px;
+    }
+
+    .language-select {
+      width: 100%;
+      min-height: 49px;
+      background: #e3edf4;
+      color: var(--navy);
+      border: 1px solid #bdd1df;
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 14px;
+      font-weight: 650;
+      cursor: pointer;
+      transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+    }
+
+    .language-select:hover {
+      border-color: #7faeb6;
+    }
+
+    .language-select:focus {
+      outline: none;
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(35,139,142,0.12);
+    }
+
+    .reverse-container {
+      display: flex;
+      justify-content: center;
+      align-items: end;
+      height: 100%;
+      padding-bottom: 2px;
+    }
+
+    .reverse-button {
+      width: 49px;
+      height: 49px;
+      background: linear-gradient(
+        135deg,
+        var(--navy-light),
+        var(--navy)
+      );
+      color: white;
+      border: none;
+      border-radius: 11px;
+      font-size: 25px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+    }
+
+    .reverse-button:hover {
+      background: var(--teal-dark);
+      transform: translateY(-2px);
+    }
+
+    .reverse-button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .workspace {
+      padding: 24px;
+    }
+
+    .text-panel {
+      height: 100%;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      overflow: hidden;
+      background: var(--panel);
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s ease;
+    }
+
+    .input-panel {
+      border-top: 3px solid var(--teal);
+    }
+
+    .output-panel {
+      background: var(--output);
+      border-color: #bfd9df;
+      border-top: 3px solid #3c8199;
+    }
+
+    .panel-heading {
+      padding: 14px 17px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(255,255,255,0.15);
+    }
+
+    .output-panel .panel-heading {
+      border-bottom-color: #bfd9df;
+    }
+
+    .panel-label {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 13px;
+      font-weight: 750;
+      color: var(--navy);
+    }
+
+    .panel-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--teal);
+    }
+
+    .output-panel .panel-dot {
+      background: #3c8199;
+    }
+
+    .panel-meta {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .source-input {
+      width: 100%;
+      min-height: 220px;
+      padding: 18px;
+      border: none;
+      outline: none;
+      resize: vertical;
+      background: transparent;
+      color: var(--text);
+      font-size: 15px;
+      line-height: 1.75;
+    }
+
+    .source-input::placeholder {
+      color: #8499a9;
+    }
+
+    .source-input:focus {
+      outline: none;
+      box-shadow: inset 0 0 0 2px rgba(35,139,142,0.12);
+    }
+
+    .source-input:disabled {
+      opacity: 0.65;
+    }
+
+    .translation-output {
+      min-height: 220px;
+      padding: 18px;
+      font-size: 15px;
+      line-height: 1.75;
+      color: var(--text);
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .translation-output.is-placeholder {
+      color: #8199a5;
+    }
+
+    .translation-output.is-processing {
+      color: var(--teal-dark);
+    }
+
+    .panel-footer {
+      padding: 11px 17px;
+      font-size: 11px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      background: rgba(255,255,255,0.12);
+      margin-top: auto;
+    }
+
+    .output-panel .panel-footer {
+      border-top-color: #bfd9df;
+    }
+
+    .action-area {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 11px;
+      margin-top: 23px;
+      padding-top: 21px;
+      border-top: 1px solid var(--border);
+    }
+
+    .action-button {
+      min-height: 45px;
+      border-radius: 10px;
+      padding: 10px 19px;
+      font-size: 13px;
+      font-weight: 700;
+      transition:
+        background 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+    }
+
+    .action-button:not(:disabled):active {
+      transform: scale(0.98);
+    }
+
+    .translate-button {
+      background: linear-gradient(
+        120deg,
+        #238b8e,
+        #19787d
+      );
+      border: 1px solid var(--teal);
+      color: white;
+      min-width: 150px;
+      box-shadow: 0 4px 12px rgba(35,139,142,0.16);
+    }
+
+    .translate-button:hover:not(:disabled) {
+      background: var(--teal-dark);
+      border-color: var(--teal-dark);
+      color: white;
+      box-shadow: 0 5px 16px rgba(35,139,142,0.22);
+    }
+
+    .secondary-button {
+      background: #e0eaf1;
+      border: 1px solid #c1d3df;
+      color: var(--navy);
+    }
+
+    .secondary-button:hover:not(:disabled) {
+      background: #d0e1ea;
+    }
+
+    .report-button {
+      margin-left: auto;
+      background: #faeeee;
+      border: 1px solid #debfc1;
+      color: #a14d55;
+    }
+
+    .report-button:hover:not(:disabled) {
+      background: #f5e1e3;
+    }
+
+    .action-button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .status-message {
+      margin-top: 19px;
+      padding: 13px 16px;
+      border-radius: 10px;
+      font-size: 12px;
+      line-height: 1.6;
+      background: #e2edf4;
+      border: 1px solid #c6d8e5;
+      color: #36566d;
+    }
+
+    .status-message.success {
+      background: #e1f3eb;
+      border-color: #b4dfcf;
+      color: #226a53;
+    }
+
+    .status-message.warning {
+      background: #fff2df;
+      border-color: #edcf9e;
+      color: #835d24;
+    }
+
+    .footer {
+      margin-top: 27px;
+      text-align: center;
+      font-size: 12px;
+      line-height: 1.8;
+      color: var(--muted);
+    }
+
+    .footer strong {
+      color: #456477;
+      font-weight: 700;
+    }
+
+    @media (max-width: 767px) {
+      .navbar-content {
+        padding: 0 15px;
+      }
+
+      .brand-title {
+        font-size: 14px;
+      }
+
+      .brand-subtitle {
+        font-size: 10px;
+      }
+
+      .navbar-label {
+        font-size: 10px;
+        padding: 6px 9px;
+      }
+
+      .main-container {
+        padding: 20px 14px 30px;
+      }
+
+      .intro {
+        padding: 20px;
+        margin-bottom: 20px;
+      }
+
+      .intro h1 {
+        font-size: 27px;
+      }
+
+      .card-heading,
+      .language-section,
+      .workspace {
+        padding: 17px;
+      }
+
+      .reverse-container {
+        padding: 4px 0;
+      }
+
+      .reverse-button,
+      .reverse-button:hover {
+        transform: rotate(90deg);
+      }
+
+      .source-input,
+      .translation-output {
+        min-height: 175px;
+      }
+
+      .translate-button {
+        width: 100%;
+      }
+
+      .report-button {
+        margin-left: 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="navbar-main">
+    <div class="navbar-content">
+
+      <div class="brand">
+        <div class="brand-icon">T8</div>
+
+        <div>
+          <div class="brand-title">
+            Team 8 Translator
+          </div>
+
+          <div class="brand-subtitle">
+            Bikol Neural Machine Translation
+          </div>
+        </div>
+      </div>
+
+      <div class="navbar-label">
+        English · Baras · Caramoran
+      </div>
+
+    </div>
+  </nav>
+
+  <main class="main-container">
+
+    <section class="intro">
+
+      <div class="intro-label">
+        Bikol Language Translator
+      </div>
+
+      <h1>
+        Translate Across Languages
+      </h1>
+
+      <p>
+        Translate sentences between Baras Bikol,
+        Caramoran Bikol, and English using our
+        trained neural machine translation system.
+      </p>
+
+      <div class="intro-tags">
+        <span class="intro-tag">Baras Bikol</span>
+        <span class="intro-tag">Caramoran Bikol</span>
+        <span class="intro-tag">English</span>
+      </div>
+
+    </section>
+
+    <section class="translator-card">
+
+      <div class="card-heading">
+
+        <div>
+          <h2>Translation Workspace</h2>
+
+          <div class="card-subtitle">
+            Choose your languages and enter a sentence
+          </div>
+        </div>
+
+        <div class="workspace-badge">
+          6 Directions
+        </div>
+
+      </div>
+
+      <form id="translationForm">
+
+        <div class="language-section">
+
+          <div class="row g-3 align-items-end">
+
+            <div class="col-md-5">
+
+              <label
+                for="sourceLang"
+                class="field-label"
+              >
+                SOURCE LANGUAGE
+              </label>
+
+              <select
+                id="sourceLang"
+                class="language-select"
+              >
+                <option value="baras">Baras Bikol</option>
+                <option value="caramoran">Caramoran Bikol</option>
+                <option value="english">English</option>
+              </select>
+
+            </div>
+
+            <div class="col-md-2">
+
+              <div class="reverse-container">
+
+                <button
+                  id="reverseBtn"
+                  type="button"
+                  class="reverse-button"
+                  title="Reverse translation direction"
+                  aria-label="Reverse translation direction"
+                >
+                  ⇄
+                </button>
+
+              </div>
+
+            </div>
+
+            <div class="col-md-5">
+
+              <label
+                for="targetLang"
+                class="field-label"
+              >
+                TARGET LANGUAGE
+              </label>
+
+              <select
+                id="targetLang"
+                class="language-select"
+              >
+                <option value="caramoran">Caramoran Bikol</option>
+                <option value="eng_Latn">English</option>
+              </select>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="workspace">
+
+          <div class="row g-3">
+
+            <div class="col-md-6">
+
+              <div class="text-panel input-panel">
+
+                <div class="panel-heading">
+
+                  <span class="panel-label">
+                    <span class="panel-dot"></span>
+                    Original Text
+                  </span>
+
+                  <span
+                    class="panel-meta"
+                    id="charCount"
+                  >
+                    0 / 1000
+                  </span>
+
+                </div>
+
+                <textarea
+                  id="sourceText"
+                  class="source-input"
+                  placeholder="Type your sentence here..."
+                  maxlength="1000"
+                  spellcheck="false"
+                  required
+                ></textarea>
+
+                <div class="panel-footer">
+                  Ctrl + Enter to translate
+                </div>
+
+              </div>
+
+            </div>
+
+            <div class="col-md-6">
+
+              <div class="text-panel output-panel">
+
+                <div class="panel-heading">
+
+                  <span class="panel-label">
+                    <span class="panel-dot"></span>
+                    Translated Text
+                  </span>
+
+                  <span
+                    class="panel-meta"
+                    id="latencyLabel"
+                  ></span>
+
+                </div>
+
+                <div
+                  id="translatedText"
+                  class="translation-output is-placeholder"
+                  role="status"
+                  aria-live="polite"
+                >
+                  Your translation will appear here.
+                </div>
+
+                <div class="panel-footer">
+                  Review important translations for accuracy
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+          <div class="action-area">
+
+            <button
+              type="submit"
+              id="translateBtn"
+              class="action-button translate-button"
+            >
+
+              <span
+                id="translateSpinner"
+                class="spinner-border spinner-border-sm me-2 d-none"
+                aria-hidden="true"
+              ></span>
+
+              <span id="translateLabel">
+                Translate →
+              </span>
+
+            </button>
+
+            <button
+              type="button"
+              id="copyBtn"
+              class="action-button secondary-button"
+              disabled
+            >
+              Copy
+            </button>
+
+            <button
+              type="button"
+              id="clearBtn"
+              class="action-button secondary-button"
+            >
+              Clear
+            </button>
+
+            <button
+              type="button"
+              id="reportBtn"
+              class="action-button report-button"
+              disabled
+            >
+              Report Inaccuracy
+            </button>
+
+          </div>
+
+          <div
+            id="statusMessage"
+            class="status-message"
+            role="status"
+            aria-live="polite"
+          >
+            Select a translation direction and enter your sentence.
+          </div>
+
+        </div>
+
+      </form>
+
+    </section>
+
+    <footer class="footer">
+      <strong>
+        Team 8 · English–Baras–Caramoran
+      </strong>
+
+      <div>
+        Neural Machine Translation System
+      </div>
+
+      <div>
+        Academic Research Prototype · Translations may contain errors
+      </div>
+    </footer>
+
+  </main>
+
+  <script>
+    "use strict";
+
+    const form = document.getElementById("translationForm");
+    const sourceLang = document.getElementById("sourceLang");
+    const targetLang = document.getElementById("targetLang");
+    const sourceText = document.getElementById("sourceText");
+    const translatedText = document.getElementById("translatedText");
+
+    const translateBtn = document.getElementById("translateBtn");
+    const translateLabel = document.getElementById("translateLabel");
+    const translateSpinner = document.getElementById("translateSpinner");
+
+    const copyBtn = document.getElementById("copyBtn");
+    const clearBtn = document.getElementById("clearBtn");
+    const reportBtn = document.getElementById("reportBtn");
+    const reverseBtn = document.getElementById("reverseBtn");
+
+    const charCount = document.getElementById("charCount");
+    const latencyLabel = document.getElementById("latencyLabel");
+    const statusMessage = document.getElementById("statusMessage");
+
+    const targetOptions = {
+      baras: [
+        ["caramoran", "Caramoran Bikol"],
+        ["eng_Latn", "English"]
+      ],
+      caramoran: [
+        ["baras", "Baras Bikol"],
+        ["eng_Latn", "English"]
+      ],
+      english: [
+        ["baras", "Baras Bikol"],
+        ["caramoran", "Caramoran Bikol"]
+      ]
+    };
+
+    let currentTranslation = "";
+    let lastTranslation = null;
+    let isBusy = false;
+
+    function showStatus(message, type = "info") {
+      statusMessage.className = "status-message";
+
+      if (type === "success") {
+        statusMessage.classList.add("success");
+      }
+
+      if (type === "warning") {
+        statusMessage.classList.add("warning");
+      }
+
+      statusMessage.textContent = message;
+    }
+
+    function updateCount() {
+      charCount.textContent =
+        sourceText.value.length + " / 1000";
+    }
+
+    function resetTranslation() {
+      currentTranslation = "";
+      lastTranslation = null;
+
+      translatedText.textContent =
+        "Your translation will appear here.";
+
+      translatedText.classList.add("is-placeholder");
+      translatedText.classList.remove("is-processing");
+
+      latencyLabel.textContent = "";
+
+      copyBtn.disabled = true;
+      reportBtn.disabled = true;
+      reportBtn.textContent = "Report Inaccuracy";
+    }
+
+    function updateTargets(preferred = "") {
+      const options = targetOptions[sourceLang.value] || [];
+
+      targetLang.replaceChildren();
+
+      for (const [value, label] of options) {
+        const option = document.createElement("option");
+
+        option.value = value;
+        option.textContent = label;
+
+        targetLang.appendChild(option);
+      }
+
+      if (options.some(([value]) => value === preferred)) {
+        targetLang.value = preferred;
+      }
+
+      resetTranslation();
+    }
+
+    function setBusy(busy) {
+      isBusy = busy;
+
+      translateBtn.disabled = busy;
+      sourceText.disabled = busy;
+      sourceLang.disabled = busy;
+      targetLang.disabled = busy;
+      reverseBtn.disabled = busy;
+      clearBtn.disabled = busy;
+
+      translateSpinner.classList.toggle("d-none", !busy);
+
+      translateLabel.textContent =
+        busy ? "Translating..." : "Translate →";
+    }
+
+    sourceLang.addEventListener("change", () => {
+      updateTargets();
+      showStatus("Source language changed. Ready to translate.");
+    });
+
+    targetLang.addEventListener("change", () => {
+      resetTranslation();
+      showStatus("Target language changed. Ready to translate.");
+    });
+
+    sourceText.addEventListener("input", () => {
+      updateCount();
+
+      if (lastTranslation) {
+        resetTranslation();
+      }
+    });
+
+    sourceText.addEventListener("keydown", event => {
+      if (
+        event.key === "Enter" &&
+        (event.ctrlKey || event.metaKey)
+      ) {
+        event.preventDefault();
+
+        if (!isBusy) {
+          form.requestSubmit();
+        }
+      }
+    });
+
+    reverseBtn.addEventListener("click", () => {
+      if (isBusy) return;
+
+      const previousSource = sourceLang.value;
+      const previousTarget = targetLang.value;
+      const previousTranslation = currentTranslation;
+
+      sourceLang.value =
+        previousTarget === "eng_Latn"
+          ? "english"
+          : previousTarget;
+
+      const reversedTarget =
+        previousSource === "english"
+          ? "eng_Latn"
+          : previousSource;
+
+      updateTargets(reversedTarget);
+
+      sourceText.value =
+        previousTranslation || sourceText.value;
+
+      updateCount();
+
+      showStatus(
+        previousTranslation
+          ? "Direction reversed. Previous translation is now your input."
+          : "Direction reversed. Ready to translate."
+      );
+    });
+
+    form.addEventListener("submit", async event => {
+      event.preventDefault();
+
+      if (isBusy) return;
+
+      const text = sourceText.value.trim();
+
+      if (!text) {
+        showStatus(
+          "Please enter a sentence before translating.",
+          "warning"
+        );
+
+        sourceText.focus();
+        return;
+      }
+
+      const requestData = {
+        source_text: text,
+        source_lang: sourceLang.value,
+        target_lang: targetLang.value
+      };
+
+      resetTranslation();
+      setBusy(true);
+
+      translatedText.textContent = "Generating translation...";
+      translatedText.classList.remove("is-placeholder");
+      translatedText.classList.add("is-processing");
+
+      showStatus(
+        "Translating your sentence. This may take a few seconds."
+      );
+
+      try {
+        const response = await fetch("/api/v1/translate", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(requestData)
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(
+            typeof data.detail === "string"
+              ? data.detail
+              : "Translation request failed."
+          );
+        }
+
+        if (
+          typeof data.translated_text !== "string" ||
+          !data.translated_text.trim()
+        ) {
+          throw new Error(
+            "The server returned an empty translation."
+          );
+        }
+
+        currentTranslation = data.translated_text;
+
+        lastTranslation = {
+          ...requestData,
+          translated_text: currentTranslation
+        };
+
+        translatedText.textContent = currentTranslation;
+
+        translatedText.classList.remove(
+          "is-placeholder",
+          "is-processing"
+        );
+
+        copyBtn.disabled = false;
+        reportBtn.disabled = false;
+
+        if (
+          data.inference_latency_ms !== null &&
+          data.inference_latency_ms !== undefined
+        ) {
+          const latency = Number(data.inference_latency_ms);
+
+          if (Number.isFinite(latency) && latency >= 0) {
+            latencyLabel.textContent =
+              "Inference: " + (latency / 1000).toFixed(2) + "s";
+          }
+        }
+
+        showStatus(
+          "Translation completed successfully.",
+          "success"
+        );
+
+      } catch (error) {
+        resetTranslation();
+
+        translatedText.textContent =
+          "Translation not generated. Please review the warning below.";
+
+        translatedText.classList.remove("is-placeholder");
+
+        showStatus(
+          error instanceof Error
+            ? error.message
+            : "Translation failed.",
+          "warning"
+        );
+
+      } finally {
+        setBusy(false);
+      }
+    });
+
+    copyBtn.addEventListener("click", async () => {
+      if (!currentTranslation) return;
+
+      try {
+        await navigator.clipboard.writeText(currentTranslation);
+
+        showStatus(
+          "Translation copied to clipboard.",
+          "success"
+        );
+      } catch {
+        showStatus(
+          "Unable to copy. Please copy the translation manually.",
+          "warning"
+        );
+      }
+    });
+
+    clearBtn.addEventListener("click", () => {
+      if (isBusy) return;
+
+      sourceText.value = "";
+
+      updateCount();
+      resetTranslation();
+
+      showStatus("Input and translation cleared.");
+
+      sourceText.focus();
+    });
+
+    reportBtn.addEventListener("click", async () => {
+      if (!lastTranslation) return;
+
+      const approved = window.confirm(
+        "Report this translation as inaccurate? The source text and translation will be saved for review."
+      );
+
+      if (!approved) return;
+
+      const feedbackData = { ...lastTranslation };
+
+      reportBtn.disabled = true;
+      reportBtn.textContent = "Submitting...";
+
+      try {
+        const response = await fetch("/api/v1/feedback", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(feedbackData)
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(
+            typeof data.detail === "string"
+              ? data.detail
+              : "Feedback submission failed."
+          );
+        }
+
+        reportBtn.textContent = "Reported";
+
+        showStatus(
+          "Translation feedback saved successfully.",
+          "success"
+        );
+
+      } catch (error) {
+        reportBtn.disabled = false;
+        reportBtn.textContent = "Report Inaccuracy";
+
+        showStatus(
+          error instanceof Error
+            ? error.message
+            : "Could not submit feedback.",
+          "warning"
+        );
+      }
+    });
+
+    updateTargets("caramoran");
+    updateCount();
+  </script>
+
+</body>
+</html>
