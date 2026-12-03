@@ -2,9 +2,9 @@
 
 Low-resource neural machine translation using six NLLB-200-distilled-600M LoRA adapters. English uses `eng_Latn`; Baras and Caramoran use `tgl_Latn` as a proxy, not as a dedicated dialect identifier. The selected adapter distinguishes the dialects. This is a research prototype, not a guarantee of accurate translation.
 
-## Setup (candidate instructions; clean Colab test pending)
+## Setup (verified in Google Colab)
 
-Use Python 3.11 or 3.12 for the portable setup. A CUDA-enabled PyTorch environment is required for training. In Colab, choose a GPU runtime and use its compatible PyTorch build. From the repository root:
+The clean Colab test passed using Python 3.13.16. Python 3.11 and 3.12 remain candidate alternatives. A CUDA-enabled PyTorch environment is required for training. In Colab, choose a GPU runtime and use its compatible PyTorch build. From the repository root:
 
 ```sh
 python -m pip install -r requirements.txt
@@ -72,6 +72,62 @@ Use a new output path for every run. `--mode train` is a separate optional full 
 
 Archived results include corpus statistics, six loss graphs, final 1,350-case hybrid evaluation, zero-shot/LoRA benchmark, latency per token length and 48 reviewed error cases. Report the 300 ms target shortfall and limitations of historical source recovery. No new evaluation claims are made by this portability patch.
 
+## Verified Google Colab reproducibility
+
+The clean Google Colab test successfully executed repository
+commit `f192b24` using Python 3.13.16, PyTorch 2.14.1+cu130,
+Transformers 4.57.6, PEFT 0.18.0 and a Tesla T4 GPU.
+
+- Private GitHub repository authentication and fresh clone passed.
+- Published release v1.0.0 downloaded successfully.
+- All 12 original adapter files passed SHA-256 verification.
+- FastAPI application returned HTTP 200 for all six directions.
+- All six published adapters loaded on CUDA.
+- The reconstructed train.py completed a one-epoch GPU smoke test.
+- Four training and four validation samples were used.
+- Training loss: 1.6378324031829834.
+- Validation loss: 1.7745680809020996.
+- LoRA parameter updates and new adapter export were verified.
+- Original deployment adapter hashes remained unchanged.
+- No test samples were used for training or model selection.
+
+### Reproducibility evidence
+
+- [Executed Colab notebook](notebooks/Team8_Final_Reproducibility_Test.ipynb)
+- [Complete execution evidence](results/source_evidence/Team8_Colab_Reproducibility_Evidence.zip)
+
+For private repository access, configure a repository-specific,
+read-only GitHub token in Colab Secrets under GITHUB_TOKEN.
+Never store credentials in notebook source code or repository files.
+
+### Performance and limitations
+
+The six-direction Colab test used the portable PyTorch LoRA engine.
+Four of six requests achieved inference latency below 300 ms.
+The mean inference latency of the five subsequent requests was
+245.61 ms, while mean total API duration was 249.98 ms.
+
+The first request reported 2794.42 ms inference latency and
+35803.82 ms total API duration, including initial preparation.
+
+These six examples do not replace the historical 1350-case CPU
+hybrid evaluation or establish general translation accuracy.
+
+Some newer PEFT adapter configuration fields were ignored by the
+installed PEFT version. All six adapters nevertheless loaded
+successfully and matched the previous local text outputs.
+
+The training smoke test verifies executable training, not exact
+reproduction of historical weights. The reconstructed INT8
+conversion helper remains execution-untested. The original
+evaluated INT8 models are preserved locally.
+
 ## Submission status
 
-The source repository and six LoRA adapters have been published privately on GitHub. All six portable API directions passed local functional testing. Remaining requirements include a clean Colab clone, GPU training smoke test, release download verification and instructor access. Document genuine commit dates, AI assistance, historical gaps, and test results. This README is a working draft, not proof of completed reproducibility testing.
+Source code, datasets, evaluation evidence, six published
+LoRA adapters and fresh-clone reproducibility evidence
+are available in the private repository.
+
+Instructor access and final written submission verification
+remain required. Historical limitations, actual commit dates
+and AI assistance must be disclosed accurately.
