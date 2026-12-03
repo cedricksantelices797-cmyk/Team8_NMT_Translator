@@ -14,9 +14,11 @@ python train.py --direction Baras_to_English --data-dir data --train-csv data/Te
 
 The original ZIP option (`--data-zip`) remains supported. If the extracted splits are nested under `data/`, the validation and test files are located recursively; give the actual path to the chosen training CSV. The audit reads held-out text only for leakage checks, not for training or checkpoint selection. Original corpus: 1,500 records; split: 1,050/225/225. V3 and V4 augmented training each contain 1,080 records. V5 models use the V4 training data. `clean_corpus.py` is a reconstructed audit/cleaner, not recovered original cleaning code. By default it does not overwrite corpus CSVs. Its JSON describes the current dry run, not historical cleaning counts.
 
-## Model files (publication pending)
+## Published model files
 
-Obtain the team's six actual exported adapters. The release URL will be added after authorized publication. Place each adapter's `adapter_config.json` and `adapter_model.safetensors` in the following folders (retain exported tokenizer files if available):
+Obtain the team's six actual exported adapters. Official model release: https://github.com/cedricksantelices797-cmyk/Team8_NMT_Translator/releases/tag/v1.0.0
+
+Download `Team8_Final_NLLB_LoRA_Adapters.zip` and extract it into the repository root. Repository access is required because it is private. Place each adapter's `adapter_config.json` and `adapter_model.safetensors` in the following folders (retain exported tokenizer files if available):
 
 | Direction | Folder under `model/` |
 |---|---|
@@ -46,7 +48,7 @@ The response includes `status`, `translated_text`, `confidence_score`, `confiden
 
 ## Optional historical hybrid engine
 
-The archived final evaluation used PyTorch LoRA for English-source directions and CTranslate2 INT8 for four others. To use the same arrangement, install `requirements-int8.txt`, obtain the **actual evaluated converted model directories**, set `TEAM8_CT2_DIR` to their parent (subfolders `baras_to_english`, `caramoran_to_english`, `baras_to_caramoran`, `caramoran_to_baras`), and set `TEAM8_USE_CT2=1` before launching. Without `TEAM8_CT2_DIR`, legacy relative locations under `optimization_experiments/` are still recognized. The CT2 package must be installed normally for the current OS; Windows-specific bundled packages are not included. Missing INT8 files cause an error rather than silently changing engines. Publication of the original INT8 models and the portable INT8 environment test remain pending. The default all-PyTorch mode is not the same measured configuration, so archived hybrid latency and metrics must not be represented as measurements of this default.
+The archived final evaluation used PyTorch LoRA for English-source directions and CTranslate2 INT8 for four others. To use the same arrangement, install `requirements-int8.txt`, obtain the **actual evaluated converted model directories**, set `TEAM8_CT2_DIR` to their parent (subfolders `baras_to_english`, `caramoran_to_english`, `baras_to_caramoran`, `caramoran_to_baras`), and set `TEAM8_USE_CT2=1` before launching. Without `TEAM8_CT2_DIR`, legacy relative locations under `optimization_experiments/` are still recognized. The CT2 package must be installed normally for the current OS; Windows-specific bundled packages are not included. Missing INT8 files cause an error rather than silently changing engines. The original evaluated INT8 models are preserved locally. An optional reconstructed conversion script is available in [INT8 Reproducibility Instructions](docs/INT8_REPRODUCIBILITY.md). Actual reconstructed conversion testing remains pending. The default all-PyTorch mode is not the same measured configuration, so archived hybrid latency and metrics must not be represented as measurements of this default.
 
 Bash: `export TEAM8_USE_CT2=1`; PowerShell: `$env:TEAM8_USE_CT2="1"`. Set `TEAM8_CT2_DIR` similarly. Keep the server local; it has no production authentication.
 
@@ -72,4 +74,4 @@ Archived results include corpus statistics, six loss graphs, final 1,350-case hy
 
 ## Submission status
 
-Before publication: review all data, result files and notebook outputs for privacy, secrets, permission and attribution; add actual release links; run a clean Colab clone and GPU smoke test; test API and all six directions with published adapters. Document genuine commit dates, AI assistance, historical gaps, and test results. This README is a working draft, not proof of completed reproducibility testing.
+The source repository and six LoRA adapters have been published privately on GitHub. All six portable API directions passed local functional testing. Remaining requirements include a clean Colab clone, GPU training smoke test, release download verification and instructor access. Document genuine commit dates, AI assistance, historical gaps, and test results. This README is a working draft, not proof of completed reproducibility testing.

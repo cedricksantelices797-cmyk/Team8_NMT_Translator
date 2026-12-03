@@ -1,3 +1,3 @@
 -r requirements.txt
-# Optional: exact historical version still needs to be recovered and tested.
-ctranslate2>=4,<5
+# Historical version recovered from the original deployment; portable install still to be tested.
+ctranslate2==4.9.1
