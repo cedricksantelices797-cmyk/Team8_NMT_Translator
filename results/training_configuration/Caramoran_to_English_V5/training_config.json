@@ -1,0 +1,33 @@
+{
+    "direction": "Caramoran_to_English",
+    "base_model": "facebook/nllb-200-distilled-600M",
+    "source_language_code": "tgl_Latn",
+    "target_language_code": "eng_Latn",
+    "train_records": 1080,
+    "validation_records": 225,
+    "epochs": 15,
+    "batch_size": 4,
+    "gradient_accumulation": 2,
+    "effective_batch_size": 8,
+    "learning_rate": 0.0003,
+    "weight_decay": 0.01,
+    "warmup_steps": 203,
+    "total_optimizer_steps": 2025,
+    "optimizer": "AdamW",
+    "scheduler": "Linear",
+    "lora_rank": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "target_modules": [
+        "q_proj",
+        "v_proj"
+    ],
+    "max_length": 64,
+    "seed": 42,
+    "precision": "float32",
+    "base_revision": "f8d333a098d19b4fd9a8b18f94170487ad3f821d",
+    "data_sha256": "2804b1f16ff1bdca17d15fa52f442fe90a0bad47895ab1cbe6c82cef47ba7134",
+    "torch_version": "2.11.0+cu130",
+    "transformers_version": "5.20.2",
+    "peft_version": "0.21.2"
+}

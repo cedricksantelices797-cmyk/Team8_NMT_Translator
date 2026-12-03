@@ -1,0 +1,4 @@
+﻿Language,Sentences,Empty_Sentences,Total_Tokens,Vocabulary_Size,TTR,TTR_Percent,Mean_Length,Median_Length,Minimum_Length,Maximum_Length,Standard_Deviation
+English,1500,0,17203,773,0.044934,4.4934,11.4687,11.0,4,18,2.9252
+Baras,1500,0,19891,1019,0.051229,5.1229,13.2607,13.0,5,24,3.9829
+Caramoran,1500,0,20333,1015,0.049919,4.9919,13.5553,13.0,5,24,3.9595

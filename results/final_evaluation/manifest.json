@@ -1,0 +1,24 @@
+{
+  "references": {
+    "C:\\Users\\Meri\\Downloads\\Team8_V4_Version2_Backup\\Team8_V4_Evaluation\\Official_V4_Epoch_13_Test_Baras_to_Caramoran.csv": "c46993f9f78e40a947521f13d38d612d67c7d0a03b37734f3721372d9de1693e",
+    "C:\\Users\\Meri\\Downloads\\Team8_V4_Version2_Backup\\Team8_V4_Evaluation\\V3_Test_Caramoran_to_Baras.csv": "a934f5de2e057784a39ff8066ecd44a1daf553b131b7b50e0e1c41b0dfa24d3f",
+    "C:\\Users\\Meri\\Downloads\\Team8_V5_Version2_Backup\\Team8_V5_Evaluation\\NLLB_V5_Baras_to_English_Test_epoch_15.csv": "8722d1f02c7e55a128b50f517a62f055f998cba6bde245a4a8730caf305281b6",
+    "C:\\Users\\Meri\\Downloads\\Team8_V5_Version2_Backup\\Team8_V5_Evaluation\\NLLB_V5_Caramoran_to_English_Test_epoch_15.csv": "a554d6cb82a030f9f0c3e27eed83afbd70c7a697258b64500fe1079b3624aab7"
+  },
+  "backend": {
+    "main.py": "806fadea1d5b3ae434a76fb350cc3f4f0765f370a611266c9eb9b808bb6f7113",
+    "nllb_inference.py": "50255fbbfc7be6220551ea25325cb4a59a15181e5520b5743831e65e5e591552",
+    "hybrid_inference.py": "0191b6a1454e42cccd1eaaf632ea8f3d5758f411ca0c36a87c3c21d37aef8702"
+  },
+  "engines": {
+    "english_to_baras": "PyTorch_LoRA",
+    "english_to_caramoran": "PyTorch_LoRA",
+    "baras_to_caramoran": "CTranslate2_INT8",
+    "caramoran_to_baras": "CTranslate2_INT8",
+    "baras_to_english": "CTranslate2_INT8",
+    "caramoran_to_english": "CTranslate2_INT8"
+  },
+  "sacrebleu": "2.6.0",
+  "transformers": "4.57.6",
+  "warmup_per_direction_per_session": 5
+}

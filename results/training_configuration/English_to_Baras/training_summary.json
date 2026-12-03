@@ -1,0 +1,25 @@
+{
+  "project": "Team 8 NMT",
+  "direction": "English_to_Baras",
+  "base_model": "facebook/nllb-200-distilled-600M",
+  "training_type": "Fresh 15-epoch LoRA fine-tuning",
+  "completed_epochs": 15.0,
+  "global_steps": 1020,
+  "training_examples": 1080,
+  "validation_examples": 225,
+  "source_language": "eng_Latn",
+  "target_language_proxy": "tgl_Latn",
+  "lora_rank": 16,
+  "lora_alpha": 32,
+  "lora_dropout": 0.05,
+  "target_modules": [
+    "q_proj",
+    "v_proj"
+  ],
+  "learning_rate": 0.0003,
+  "optimizer": "adamw_torch",
+  "scheduler": "linear",
+  "warmup_ratio": 0.06,
+  "best_validation_loss": 1.2466962337493896,
+  "best_checkpoint": "checkpoint-1020"
+}

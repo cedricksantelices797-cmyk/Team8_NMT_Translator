@@ -1,0 +1,18 @@
+{
+  "original_corpus": "Team_8_datasets.csv",
+  "original_corpus_sha256": "1aa4e9a837f8ddcd5e3cf58d6ec579d6bbf63fa20d1950ffb8182632846cbef0",
+  "reference_source": "Tatoeba",
+  "reference_url": "https://tatoeba.org/en/downloads",
+  "reference_file": "tgl_sentences.tsv.bz2",
+  "reference_sha256": "17afef3d1adb093c142d34c968f3dd3be1eb080613b263dee4d2b665c1321941",
+  "reference_raw_rows": 79671,
+  "reference_unique_token_sequences": 79434,
+  "reference_sample_size": 1500,
+  "sampling": "random without replacement, in original file order after deduplication",
+  "seed": 42,
+  "tokenization": "NFC, casefold, Unicode word-based, internal hyphens and apostrophes retained",
+  "deduplication": "first occurrence of each nonempty normalized token sequence",
+  "primary_overlap": "shared word types / dialect vocabulary size * 100",
+  "jaccard": "shared word types / union of both vocabularies * 100",
+  "limitations": "Domain and token counts differ; exact surface-form matches only; no stemming; reference used for analysis only."
+}

@@ -1,0 +1,26 @@
+{
+    "base_model": "facebook/nllb-200-distilled-600M",
+    "direction": "Baras_to_Caramoran",
+    "dataset": "Team_8_Train_Augmented_V4.csv",
+    "training_records": 1080,
+    "validation_records": 225,
+    "epochs": 15,
+    "learning_rate": 0.0003,
+    "train_batch_size": 4,
+    "eval_batch_size": 8,
+    "gradient_accumulation": 2,
+    "optimizer": "AdamW",
+    "weight_decay": 0.01,
+    "scheduler": "linear",
+    "warmup_ratio": 0.1,
+    "warmup_steps": 203,
+    "total_training_steps": 2025,
+    "lora_rank": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "target_modules": [
+        "q_proj",
+        "v_proj"
+    ],
+    "seed": 42
+}

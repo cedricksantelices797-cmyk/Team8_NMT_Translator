@@ -1,0 +1,98 @@
+﻿[
+    {
+        "Request":  {
+                        "source_lang":  "english",
+                        "target_lang":  "baras",
+                        "source_text":  "I will walk."
+                    },
+        "Response":  {
+                         "status":  "success",
+                         "translated_text":  "Maglakaw ako.",
+                         "confidence_score":  0.795417,
+                         "confidence_method":  "exp_native_beam_score_uncalibrated",
+                         "inference_latency_ms":  9539.74,
+                         "inference_engine":  "PyTorch_LoRA"
+                     },
+        "Passed":  true
+    },
+    {
+        "Request":  {
+                        "source_lang":  "english",
+                        "target_lang":  "caramoran",
+                        "source_text":  "I will walk."
+                    },
+        "Response":  {
+                         "status":  "success",
+                         "translated_text":  "Magpanaw ako.",
+                         "confidence_score":  0.838041,
+                         "confidence_method":  "exp_native_beam_score_uncalibrated",
+                         "inference_latency_ms":  4036.3,
+                         "inference_engine":  "PyTorch_LoRA"
+                     },
+        "Passed":  true
+    },
+    {
+        "Request":  {
+                        "source_lang":  "baras",
+                        "target_lang":  "caramoran",
+                        "source_text":  "Maglakaw ako."
+                    },
+        "Response":  {
+                         "status":  "success",
+                         "translated_text":  "Magpanaw ako.",
+                         "confidence_score":  0.721521,
+                         "confidence_method":  "exp_native_beam_score_uncalibrated",
+                         "inference_latency_ms":  4625.37,
+                         "inference_engine":  "PyTorch_LoRA"
+                     },
+        "Passed":  true
+    },
+    {
+        "Request":  {
+                        "source_lang":  "caramoran",
+                        "target_lang":  "baras",
+                        "source_text":  "Magpanaw ako."
+                    },
+        "Response":  {
+                         "status":  "success",
+                         "translated_text":  "Maglakbay ako.",
+                         "confidence_score":  0.722411,
+                         "confidence_method":  "exp_native_beam_score_uncalibrated",
+                         "inference_latency_ms":  3174.3,
+                         "inference_engine":  "PyTorch_LoRA"
+                     },
+        "Passed":  true
+    },
+    {
+        "Request":  {
+                        "source_lang":  "baras",
+                        "target_lang":  "english",
+                        "source_text":  "Maglakaw ako."
+                    },
+        "Response":  {
+                         "status":  "success",
+                         "translated_text":  "I will walk.",
+                         "confidence_score":  0.822807,
+                         "confidence_method":  "exp_native_beam_score_uncalibrated",
+                         "inference_latency_ms":  971.01,
+                         "inference_engine":  "PyTorch_LoRA"
+                     },
+        "Passed":  true
+    },
+    {
+        "Request":  {
+                        "source_lang":  "caramoran",
+                        "target_lang":  "english",
+                        "source_text":  "Magpanaw ako."
+                    },
+        "Response":  {
+                         "status":  "success",
+                         "translated_text":  "I am going for a walk.",
+                         "confidence_score":  0.874755,
+                         "confidence_method":  "exp_native_beam_score_uncalibrated",
+                         "inference_latency_ms":  1292.97,
+                         "inference_engine":  "PyTorch_LoRA"
+                     },
+        "Passed":  true
+    }
+]

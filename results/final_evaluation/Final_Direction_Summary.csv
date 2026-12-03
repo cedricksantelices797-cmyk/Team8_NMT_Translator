@@ -1,0 +1,7 @@
+﻿Direction,Engine,Test_Cases,BLEU,chrF++,TER,Exact_Matches,Successful,Rejected,Mean_Inference_ms,Median_Inference_ms,P95_Inference_ms,Mean_Request_ms,Inference_Below_300ms,Request_Below_300ms
+english_to_baras,PyTorch_LoRA,225,34.7137,59.4329,45.3741,2,225,0,9320.31,7635.22,18441.75,9331.6,0,0
+english_to_caramoran,PyTorch_LoRA,225,40.6437,62.8403,42.8187,16,225,0,5147.87,4878.49,7414.31,5157.21,0,0
+baras_to_caramoran,CTranslate2_INT8,225,56.2035,73.6046,31.6515,54,225,0,985.49,942.96,1439.97,994.71,0,0
+caramoran_to_baras,CTranslate2_INT8,225,48.7557,69.5999,35.6463,33,225,0,966.11,957.89,1343.77,974.41,0,0
+baras_to_english,CTranslate2_INT8,225,64.7756,75.4494,25.699,64,225,0,684.19,682.01,910.78,692.21,0,0
+caramoran_to_english,CTranslate2_INT8,225,62.2764,73.3523,27.116,61,225,0,611.55,609.52,813.71,619.48,0,0

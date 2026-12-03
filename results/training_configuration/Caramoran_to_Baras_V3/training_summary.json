@@ -1,0 +1,14 @@
+{
+  "project": "Team 8 Direct Dialect Translation",
+  "direction": "Caramoran_to_Baras",
+  "base_model": "facebook/nllb-200-distilled-600M",
+  "starting_adapter": "/kaggle/working/Team8_NLLB_Baras_V1_Final_Adapter",
+  "source_language_proxy": "tgl_Latn",
+  "target_language_proxy": "tgl_Latn",
+  "training_examples": 1080,
+  "validation_examples": 225,
+  "completed_epochs": 15.0,
+  "learning_rate": 0.0003,
+  "best_validation_loss": 1.0654358863830566,
+  "best_checkpoint": "checkpoint-1020"
+}

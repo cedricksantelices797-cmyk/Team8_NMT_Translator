@@ -1,0 +1,16 @@
+Epoch,Training_Loss,Validation_Loss,Learning_Rate,Global_Step,Adapter_Path
+1,3.902514167397668,2.1389352200879084,0.00019950738916256155,135,/kaggle/working/Team8_V4_Official_15Epoch/Baras_to_Caramoran/epoch_01
+2,2.0559606625179168,1.5617994991445932,0.0002889681668496158,270,/kaggle/working/Team8_V4_Official_15Epoch/Baras_to_Caramoran/epoch_02
+3,1.6013142078993519,1.396494516347377,0.0002667398463227223,405,/kaggle/working/Team8_V4_Official_15Epoch/Baras_to_Caramoran/epoch_03
+4,1.4034565629262303,1.3308567463583463,0.00024451152579582874,540,/kaggle/working/Team8_V4_Official_15Epoch/Baras_to_Caramoran/epoch_04
+5,1.2533604289776439,1.309337655904004,0.00022228320526893522,675,/kaggle/working/Team8_V4_Official_15Epoch/Baras_to_Caramoran/epoch_05
+6,1.1608055244893019,1.272660388532874,0.0002000548847420417,810,/kaggle/working/Team8_V4_Official_15Epoch/Baras_to_Caramoran/epoch_06
+7,1.0739385426244765,1.2339160259266753,0.00017782656421514817,945,/kaggle/working/Team8_V4_Official_15Epoch/Baras_to_Caramoran/epoch_07
+8,1.0178356154332822,1.2096021025383572,0.00015559824368825467,1080,/kaggle/working/Team8_V4_Official_15Epoch/Baras_to_Caramoran/epoch_08
+9,0.9640700650911649,1.2069340763023253,0.00013336992316136115,1215,/kaggle/working/Team8_V4_Official_15Epoch/Baras_to_Caramoran/epoch_09
+10,0.9342452414106206,1.1659872357505672,0.00011114160263446761,1350,/kaggle/working/Team8_V4_Official_15Epoch/Baras_to_Caramoran/epoch_10
+11,0.8928971768050719,1.1647402417802923,8.891328210757408e-05,1485,/kaggle/working/Team8_V4_Official_15Epoch/Baras_to_Caramoran/epoch_11
+12,0.8522373816683555,1.1500696120429053,6.668496158068057e-05,1620,/kaggle/working/Team8_V4_Official_15Epoch/Baras_to_Caramoran/epoch_12
+13,0.8386809062589028,1.1509255830593534,4.445664105378704e-05,1755,/kaggle/working/Team8_V4_Official_15Epoch/Baras_to_Caramoran/epoch_13
+14,0.8228993515907018,1.1513226703936887,2.222832052689352e-05,1890,/kaggle/working/Team8_V4_Official_15Epoch/Baras_to_Caramoran/epoch_14
+15,0.8016540015032116,1.1437843334350972,0.0,2025,/kaggle/working/Team8_V4_Official_15Epoch/Baras_to_Caramoran/epoch_15

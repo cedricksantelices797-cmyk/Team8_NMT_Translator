@@ -1,0 +1,192 @@
+{
+  "files": {
+    "Team_8_Final_NMT_Datasets(2).zip": "071947d9b1044b57c94bf6e5b6487197373a6ef3d8b705b5005db5f819c8987d",
+    "Team_8_datasets(2).csv": "1aa4e9a837f8ddcd5e3cf58d6ec579d6bbf63fa20d1950ffb8182632846cbef0",
+    "Team_8_Train_Augmented_V3(2).csv": "08cdb73b48205d08f82e043ce85a5fbecda3150e9f85a10dad8e937a014027d5",
+    "Team_8_Train_Augmented_V4(1).csv": "b46b267d910a8310d4b10f0221e97adb4182d44ddbd1bf37d8bb3d7bf6d97d0d"
+  },
+  "split_counts": {
+    "train": 1050,
+    "validation": 225,
+    "test": 225
+  },
+  "master_matches_splits": true,
+  "checks": [
+    {
+      "method": "exact",
+      "pair": "train vs validation",
+      "English": 0,
+      "Baras": 0,
+      "Caramoran": 0
+    },
+    {
+      "method": "exact",
+      "pair": "train vs test",
+      "English": 0,
+      "Baras": 0,
+      "Caramoran": 0
+    },
+    {
+      "method": "exact",
+      "pair": "validation vs test",
+      "English": 0,
+      "Baras": 0,
+      "Caramoran": 0
+    },
+    {
+      "method": "exact",
+      "pair": "V3 vs validation",
+      "English": 0,
+      "Baras": 0,
+      "Caramoran": 0
+    },
+    {
+      "method": "exact",
+      "pair": "V3 vs test",
+      "English": 0,
+      "Baras": 0,
+      "Caramoran": 0
+    },
+    {
+      "method": "exact",
+      "pair": "V4 vs validation",
+      "English": 0,
+      "Baras": 0,
+      "Caramoran": 0
+    },
+    {
+      "method": "exact",
+      "pair": "V4 vs test",
+      "English": 0,
+      "Baras": 0,
+      "Caramoran": 0
+    },
+    {
+      "method": "case_whitespace_NFC",
+      "pair": "train vs validation",
+      "English": 0,
+      "Baras": 0,
+      "Caramoran": 0
+    },
+    {
+      "method": "case_whitespace_NFC",
+      "pair": "train vs test",
+      "English": 0,
+      "Baras": 0,
+      "Caramoran": 0
+    },
+    {
+      "method": "case_whitespace_NFC",
+      "pair": "validation vs test",
+      "English": 0,
+      "Baras": 0,
+      "Caramoran": 0
+    },
+    {
+      "method": "case_whitespace_NFC",
+      "pair": "V3 vs validation",
+      "English": 0,
+      "Baras": 0,
+      "Caramoran": 0
+    },
+    {
+      "method": "case_whitespace_NFC",
+      "pair": "V3 vs test",
+      "English": 0,
+      "Baras": 0,
+      "Caramoran": 0
+    },
+    {
+      "method": "case_whitespace_NFC",
+      "pair": "V4 vs validation",
+      "English": 0,
+      "Baras": 0,
+      "Caramoran": 0
+    },
+    {
+      "method": "case_whitespace_NFC",
+      "pair": "V4 vs test",
+      "English": 0,
+      "Baras": 0,
+      "Caramoran": 0
+    },
+    {
+      "method": "word_tokens",
+      "pair": "train vs validation",
+      "English": 0,
+      "Baras": 0,
+      "Caramoran": 0
+    },
+    {
+      "method": "word_tokens",
+      "pair": "train vs test",
+      "English": 0,
+      "Baras": 0,
+      "Caramoran": 0
+    },
+    {
+      "method": "word_tokens",
+      "pair": "validation vs test",
+      "English": 0,
+      "Baras": 0,
+      "Caramoran": 0
+    },
+    {
+      "method": "word_tokens",
+      "pair": "V3 vs validation",
+      "English": 0,
+      "Baras": 0,
+      "Caramoran": 0
+    },
+    {
+      "method": "word_tokens",
+      "pair": "V3 vs test",
+      "English": 0,
+      "Baras": 0,
+      "Caramoran": 0
+    },
+    {
+      "method": "word_tokens",
+      "pair": "V4 vs validation",
+      "English": 0,
+      "Baras": 0,
+      "Caramoran": 0
+    },
+    {
+      "method": "word_tokens",
+      "pair": "V4 vs test",
+      "English": 0,
+      "Baras": 0,
+      "Caramoran": 0
+    }
+  ],
+  "master_group_cross_split": {
+    "sentence_id": 0,
+    "leakage_group": 0,
+    "refined_group": 0,
+    "proposed_group": 0
+  },
+  "raw_master_exact_aligned_matches": 1394,
+  "raw_master_word_normalized_aligned_matches": 1500,
+  "augmentation": {
+    "V3_rows": 1080,
+    "V4_rows": 1080,
+    "V3_first_1050_changes_from_train": 1,
+    "V4_changes_from_V3": {
+      "English": 0,
+      "Baras": 0,
+      "Caramoran": 21
+    }
+  },
+  "test_pairs_match_final_evaluation": {
+    "English_to_Baras": true,
+    "English_to_Caramoran": true,
+    "Baras_to_English": true,
+    "Baras_to_Caramoran": true,
+    "Caramoran_to_English": true,
+    "Caramoran_to_Baras": true
+  },
+  "limits": "Exact and normalized textual overlap checks only; no proof against all forms of semantic or experimental leakage.",
+  "v5_training_validation_hash_match": true,
+  "original_corpus_hash_matches_vocabulary_analysis": true
+}
