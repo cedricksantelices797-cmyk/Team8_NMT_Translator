@@ -4,6 +4,15 @@ Low-resource neural machine translation using six NLLB-200-distilled-600M LoRA a
 
 ## Setup (verified in Google Colab)
 
+Clone the public repository:
+
+```bash
+git clone https://github.com/cedricksantelices797-cmyk/Team8_NMT_Translator.git
+cd Team8_NMT_Translator
+```
+
+No GitHub authentication is required.
+
 The clean Colab test passed using Python 3.13.16. Python 3.11 and 3.12 remain candidate alternatives. A CUDA-enabled PyTorch environment is required for training. In Colab, choose a GPU runtime and use its compatible PyTorch build. From the repository root:
 
 ```sh
@@ -18,7 +27,7 @@ The original ZIP option (`--data-zip`) remains supported. If the extracted split
 
 Obtain the team's six actual exported adapters. Official model release: https://github.com/cedricksantelices797-cmyk/Team8_NMT_Translator/releases/tag/v1.0.0
 
-Download `Team8_Final_NLLB_LoRA_Adapters.zip` and extract it into the repository root. Repository access is required because it is private. Place each adapter's `adapter_config.json` and `adapter_model.safetensors` in the following folders (retain exported tokenizer files if available):
+Download `Team8_Final_NLLB_LoRA_Adapters.zip` and extract it into the repository root. The repository and model release are publicly accessible. No GitHub account or access token is required to download them. Place each adapter's `adapter_config.json` and `adapter_model.safetensors` in the following folders (retain exported tokenizer files if available):
 
 | Direction | Folder under `model/` |
 |---|---|
@@ -96,8 +105,8 @@ Transformers 4.57.6, PEFT 0.18.0 and a Tesla T4 GPU.
 - [Executed Colab notebook](notebooks/Team8_Final_Reproducibility_Test.ipynb)
 - [Complete execution evidence](results/source_evidence/Team8_Colab_Reproducibility_Evidence.zip)
 
-For private repository access, configure a repository-specific,
-read-only GitHub token in Colab Secrets under GITHUB_TOKEN.
+The original Colab notebook records the authentication process used while the repository was private. The repository is now public, so new users can clone the source code and download the model release without authentication. The historical notebook is preserved unchanged as execution evidence.
+
 Never store credentials in notebook source code or repository files.
 
 ### Performance and limitations
@@ -126,8 +135,7 @@ evaluated INT8 models are preserved locally.
 
 Source code, datasets, evaluation evidence, six published
 LoRA adapters and fresh-clone reproducibility evidence
-are available in the private repository.
+are available in the public repository.
 
-Instructor access and final written submission verification
-remain required. Historical limitations, actual commit dates
+Public repository access and model download were verified without signing in on December 5, 2026. Final written submission verification remains required. Historical limitations, actual commit dates
 and AI assistance must be disclosed accurately.
